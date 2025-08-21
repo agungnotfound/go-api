@@ -9,8 +9,10 @@ type User struct {
 
 type Repository interface {
 	GetAll() ([]User, error)
+	GetByID(id int64) (*User, error)
 }
 
 type UseCase interface {
 	GetUsers() ([]User, error)
+	GetUserByID(id int64) (*User, error)
 }

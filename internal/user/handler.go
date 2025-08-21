@@ -1,6 +1,8 @@
 package user
 
 import (
+	"strconv"
+
 	"github.com/gofiber/fiber/v2"
 )
 
@@ -12,6 +14,7 @@ func NewUserHandler(app *fiber.App, uc UseCase) {
 	h := &Handler{UseCase: uc}
 
 	app.Get("/users/getAll", h.GetUsers)
+	app.Get("/users/:id", h.GetUserByID)
 
 }
 
@@ -21,4 +24,18 @@ func (h *Handler) GetUsers(c *fiber.Ctx) error {
 		return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{"error": err.Error()})
 	}
 	return c.JSON(users)
+}
+
+func (h *Handler) GetUserByID(c *fiber.Ctx) error {
+	idStr := c.Params("id")
+	id, err := strconv.ParseInt(idStr, 10, 64)
+	if err != nil {
+		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{"error": "invalid id"})
+	}
+
+	user, err := h.UseCase.GetUserByID(id)
+	if err != nil {
+		return c.Status(fiber.StatusNotFound).JSON(fiber.Map{"error": "user not found"})
+	}
+	return c.JSON(user)
 }
