@@ -15,6 +15,7 @@ func NewUserHandler(app *fiber.App, uc UseCase) {
 
 	app.Get("/users/getAll", h.GetUsers)
 	app.Get("/users/:id", h.GetUserByID)
+	app.Post("/users/create", h.CreateUser)
 
 }
 
@@ -38,4 +39,16 @@ func (h *Handler) GetUserByID(c *fiber.Ctx) error {
 		return c.Status(fiber.StatusNotFound).JSON(fiber.Map{"error": "user not found"})
 	}
 	return c.JSON(user)
+}
+
+func (h *Handler) CreateUser(c *fiber.Ctx) error {
+	var u User
+	if err := c.BodyParser(&u); err != nil {
+		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{"error": "invalid body"})
+	}
+
+	if err := h.UseCase.RegisterUser(&u); err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{"error": err.Error()})
+	}
+	return c.Status(fiber.StatusCreated).JSON(fiber.Map{"message": "user created"})
 }

@@ -39,3 +39,8 @@ func (r *mysqlUserRepository) GetByID(id int64) (*User, error) {
 	}
 	return &u, nil
 }
+
+func (r *mysqlUserRepository) Create(u *User) error {
+	_, err := r.db.Exec("INSERT INTO users(name, password, email) VALUES(?, ?, ?)", u.Name, u.Password, u.Email)
+	return err
+}
