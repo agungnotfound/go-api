@@ -4,12 +4,17 @@ import (
 	"log"
 
 	"github.com/gofiber/fiber/v2"
+	"gitlab.spesolution.net/yogi.subekti/vault-project/config"
 	"gitlab.spesolution.net/yogi.subekti/vault-project/internal/user"
 	"gitlab.spesolution.net/yogi.subekti/vault-project/pkg/database"
 )
 
 func main() {
-	db, err := database.Connect()
+	// Load config
+	config.LoadEnv()
+	cfg := config.GetConfig()
+
+	db, err := database.Connect(cfg)
 	if err != nil {
 		log.Fatal("Failed to connect to DB:", err)
 	}

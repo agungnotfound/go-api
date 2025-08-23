@@ -5,10 +5,17 @@ import (
 	"fmt"
 
 	_ "github.com/go-sql-driver/mysql"
+	"gitlab.spesolution.net/yogi.subekti/vault-project/config"
 )
 
-func Connect() (*sql.DB, error) {
+func Connect(cfg config.Config) (*sql.DB, error) {
 	dsn := fmt.Sprintf("%s:%s@tcp(%s)/%s?parseTime=true",
-		"root", "root", "localhost:3306", "vault")
-	return sql.Open("mysql", dsn)
+		cfg.User, cfg.Password, cfg.Host, cfg.Database)
+
+	db, err := sql.Open("mysql", dsn)
+	if err != nil {
+		return nil, err
+
+	}
+	return db, nil
 }
