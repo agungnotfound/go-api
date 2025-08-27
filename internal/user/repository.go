@@ -13,7 +13,7 @@ func NewMySQLUserRepository(db *sql.DB) Repository {
 }
 
 func (r *mysqlUserRepository) GetAll() ([]User, error) {
-	rows, err := r.db.Query("SELECT id, password, name, email FROM users")
+	rows, err := r.db.Query("SELECT id, name, password, email FROM users")
 	if err != nil {
 		return nil, err
 	}
@@ -22,7 +22,7 @@ func (r *mysqlUserRepository) GetAll() ([]User, error) {
 	var users []User
 	for rows.Next() {
 		var u User
-		if err := rows.Scan(&u.ID, &u.Name, &u.Email); err != nil {
+		if err := rows.Scan(&u.ID, &u.Name, &u.Password, &u.Email); err != nil {
 			return nil, err
 		}
 		users = append(users, u)
