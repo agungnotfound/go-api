@@ -8,11 +8,10 @@ import (
 )
 
 type Config struct {
-	User     string
-	Password string
-	Host     string
-	Port     string
-	Database string
+	VaultToken    string
+	VaultAddr     string
+	VaultRoleID   string
+	VaultSecretID string
 }
 
 // Load Env
@@ -26,10 +25,9 @@ func LoadEnv() {
 // Get Config from env
 func GetConfig() Config {
 	return Config{
-		User:     os.Getenv("DB_USER"),
-		Password: os.Getenv("DB_PASS"),
-		Host:     os.Getenv("DB_HOST"),
-		Port:     os.Getenv("DB_PORT"),
-		Database: os.Getenv("DB_NAME"),
+		VaultToken:    os.Getenv("VAULT_TOKEN"),
+		VaultAddr:     os.Getenv("VAULT_ADDR"),
+		VaultRoleID:   os.Getenv("VAULT_ROLE_ID"),
+		VaultSecretID: os.Getenv("VAULT_SECRET_ID"),
 	}
 }

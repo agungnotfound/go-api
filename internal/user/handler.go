@@ -4,6 +4,7 @@ import (
 	"strconv"
 
 	"github.com/gofiber/fiber/v2"
+	"gitlab.spesolution.net/yogi.subekti/vault-project/pkg/log"
 )
 
 type Handler struct {
@@ -24,6 +25,7 @@ func (h *Handler) GetUsers(c *fiber.Ctx) error {
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{"error": err.Error()})
 	}
+	log.Logger.Println(users)
 	return c.JSON(users)
 }
 
@@ -38,6 +40,7 @@ func (h *Handler) GetUserByID(c *fiber.Ctx) error {
 	if err != nil {
 		return c.Status(fiber.StatusNotFound).JSON(fiber.Map{"error": "user not found"})
 	}
+	log.Logger.Println(user)
 	return c.JSON(user)
 }
 
